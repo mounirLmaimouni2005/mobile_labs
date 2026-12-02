@@ -6,9 +6,46 @@ style: |
   section {
     font-size: 25px;
   }
+  section.cover .cover-logos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: clamp(12px, 2vw, 24px);
+    width: min(92%, 36rem);
+    margin: 0.4em 0 0.9em;
+  }
+  section.cover .cover-logo {
+    display: block;
+    box-sizing: border-box;
+    height: clamp(64px, 10vh, 78px);
+    width: auto;
+    max-width: 44%;
+    object-fit: contain;
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid rgba(25, 50, 75, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(25, 50, 75, 0.12);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  section.cover .cover-logo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(25, 50, 75, 0.16);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    section.cover .cover-logo {
+      transition: none;
+    }
+  }
 ---
+<!-- _class: lead cover -->
 
-<!-- _class: lead -->
+
+<div class="cover-logos">
+  <img class="cover-logo" src="assets/ofppt-logo.png" alt="OFPPT logo">
+  <img class="cover-logo" src="assets/solicode-logo.png" alt="Solicode logo">
+</div>
 
 # SOLID Principles
 
@@ -16,252 +53,133 @@ style: |
 
 <br>
 
+
+
+<br>
+
 **Presented by:** Mounir Maimouni
 
 **Supervised by:** E-serraj Fouad
 
----
+<br>
 
+### SRP single responsibility principle
+### ocp open/closed principle
+
+---
 
 # Plan
 
-- Introduction to software design
-- What SOLID means
-- Common design problems
-- The five principles
-- Benefits and conclusion
+- Introduction
+- What Is SOLID?
+- The Problem
+- The Five SOLID Principles
+- Advantages
+- Conclusion
 
 <!-- notes:
+In this slide, I will present the main parts of my presentation.
 
-In this slide, I will show the main parts of my presentation.
+First, I will introduce SOLID and the problems it helps us solve.
 
-First, I will introduce SOLID and explain the problems it can help with.
-
-Then, I will present each principle, its benefits, and my conclusion.
+Then, I will present the five principles, their advantages, and my conclusion.
 -->
 
 ---
 
 # Introduction
 
+- Object-Oriented Programming
+- Software Design
+- Code Quality
+
 <!-- notes:
-In this slide, I will introduce the idea of software design.
+In this slide, I will introduce the SOLID principles.
 
-Object-oriented programming helps us organize software with classes and objects.
+SOLID is related to Object-Oriented Programming and software design.
 
-Good design helps a team build and improve an application over time.
+These principles help us write cleaner and better-organized code.
 -->
-
-Software design helps us organize the parts of an application. In object-oriented programming, we use classes and objects to build these parts.
 
 ---
 
 # What Is SOLID?
 
+SOLID represents five principles of Object-Oriented Software Design.
+
+- **S** — Single Responsibility Principle
+- **O** — Open/Closed Principle
+- **L** — Liskov Substitution Principle
+- **I** — Interface Segregation Principle
+- **D** — Dependency Inversion Principle
+
 <!-- notes:
-In this slide, I will explain what the word SOLID means.
+In this slide, I will explain what SOLID means.
 
-It is a group of five design principles for object-oriented software.
+It represents five principles used in Object-Oriented Software Design.
 
-Each letter names one principle that can guide our design choices.
+Each principle helps us improve the way we organize our code.
 -->
 
-SOLID is the name for five principles used in object-oriented software design.
-
-- **S**ingle Responsibility Principle
-- **O**pen/Closed Principle
-- **L**iskov Substitution Principle
-- **I**nterface Segregation Principle
-- **D**ependency Inversion Principle
-
 ---
-
 
 # The Problem
 
-<!-- notes:
-In this slide, I will describe problems that can happen with poor design.
-
-Code can become hard to understand, and classes can depend too much on each other.
-
-As a result, a small change may cause problems in other parts of the application.
--->
-
 ### Complex Code
 
-When code is poorly organized, it becomes difficult to understand.
+Code becomes difficult to understand.
 
 ### Tight Coupling
 
-Classes depend too much on each other, making changes difficult.
+Classes depend too much on each other.
 
 ### Difficult Maintenance
 
-Fixing or modifying one feature can affect other parts of the application.
+Small changes can affect other parts of the application.
 
+<!-- notes:
+In this slide, I will present some common software design problems.
+
+Poorly organized code can be difficult to understand and change.
+
+These problems can make application maintenance more difficult.
+-->
 
 ---
 
-# The Solution: SOLID
+# The Five SOLID Principles
+
+- **SRP — Single Responsibility:** One class, one responsibility.
+- **OCP — Open/Closed:** Add new features without changing existing code.
+- **LSP — Liskov Substitution:** Subtypes should respect expected behavior.
+- **ISP — Interface Segregation:** Use small and focused interfaces.
+- **DIP — Dependency Inversion:** Depend on abstractions, not implementations.
 
 <!-- notes:
-In this slide, I will give a short overview of the five principles.
+In this slide, I will introduce the five SOLID principles.
 
-Together, they offer simple ideas for organizing classes and their connections.
+Each principle provides a different idea for improving software design.
 
-Next, I will explain each principle with a short example.
+Later, we can understand these principles better through code.
 -->
-
-SOLID offers five guidelines for organizing software and reducing design problems.
-
-- **SRP:** One responsibility per class.
-- **OCP:** Extend without constantly modifying existing code.
-- **LSP:** Subtypes should respect their parent contracts.
-- **ISP:** Use small and focused interfaces.
-- **DIP:** Depend on abstractions, not concrete implementations.
-
----
-
-# SRP — Single Responsibility Principle
-
-<!-- notes:
-In this slide, I will talk about the Single Responsibility Principle.
-
-A class is easier to manage when it has one clear job.
-
-For example, task management and email sending can be handled by separate classes.
--->
-
-### Definition
-
-A class should have one responsibility and one main reason to change.
-
-### Example
-
-A class responsible for managing tasks should not also handle email sending and file storage.
-
----
-
-# OCP — Open/Closed Principle
-
-<!-- notes:
-
-In this slide, I will explain the Open/Closed Principle.
-
-We should be able to add a feature without changing stable parts again and again.
-
-For example, a new notification method can be added while keeping the main logic.
--->
-
-### Definition
-
-Software entities should be open for extension but closed for modification.
-
-### Example
-
-We can add a new notification method without rewriting the existing notification logic.
-
----
-
-# LSP — Liskov Substitution Principle
-
-<!-- notes:
-
-In this slide, I will explain the Liskov Substitution Principle.
-
-A replacement type should work as people expect from the original type.
-
-This helps different implementations work safely in the same part of a program.
--->
-
-### Definition
-
-A subtype should be replaceable by its parent type without breaking the expected behavior.
-
-### Example
-
-Any payment implementation should respect the expected payment behavior when used in place of the parent type or contract.
-
----
-
-# ISP — Interface Segregation Principle
-
-<!-- notes:
-
-In this slide, I will talk about the Interface Segregation Principle.
-
-An interface should describe a small set of related actions.
-
-Then, a class only needs to support the actions it really uses.
--->
-
-### Definition
-
-Classes should not be forced to implement methods they don't need.
-
-### Why?
-
-Small and focused interfaces make implementations simpler and more flexible.
-
-### Example
-
-Instead of one large interface with many unrelated methods, we can create separate interfaces for different responsibilities.
-
----
-
-# DIP — Dependency Inversion Principle
-
-<!-- notes:
-In this slide, I will explain the Dependency Inversion Principle.
-
-A service should use an interface instead of relying on one specific tool.
-
-This makes it easier to replace that tool when the needs of the program change.
--->
-
-### Definition
-
-High-level modules should depend on abstractions, not concrete implementations.
-
-### Why?
-
-This reduces coupling and allows implementations to be changed more easily.
-
-### Example
-
-A TaskService should depend on a repository interface instead of directly depending on a JSON repository.
 
 ---
 
 # Advantages of SOLID
 
+- **Maintainability** — Easier to understand and modify.
+- **Flexibility** — Easier to change implementations.
+- **Reusability** — Reuse components in different parts.
+- **Testability** — Test components independently.
+- **Extensibility** — Add new features more easily.
+
 <!-- notes:
-In this slide, I will summarize some benefits of using SOLID.
+In this slide, I will present the main advantages of SOLID.
 
-Clear responsibilities and simpler connections make code easier to work with.
+These principles help us organize, test and modify our code.
 
-These ideas also help us test parts and add features with more confidence.
+They also make it easier to add new features in the future.
 -->
-
-### Maintainability
-
-Code becomes easier to understand, modify and maintain.
-
-### Flexibility
-
-Implementations can be replaced with fewer changes.
-
-### Reusability
-
-Components can be reused in different parts of the application.
-
-### Testability
-
-Components can be tested independently.
-
-### Extensibility
-
-New features can be added more easily.
 
 ---
 
@@ -269,20 +187,14 @@ New features can be added more easily.
 
 # Conclusion
 
+- Better Code Organization
+- Easier Maintenance
+- Flexible Software
+
 <!-- notes:
 In this slide, I will conclude my presentation about SOLID.
-These principles are useful guidelines for designing object-oriented software.
-We can use them to make code clearer and easier to change over time.
+
+These principles help us build better-organized software.
+
+They make our code easier to maintain and extend over time.
 -->
-
-SOLID helps us build software that is:
-
-- Easier to maintain
-- Easier to extend
-- Better organized
-
-<br>
-
-### Better Design • Better Code • Better Software
-
-**SOLID = Quality & Maintainability**
